@@ -1,0 +1,46 @@
+#!/bin/sh
+set -eu
+here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+python=${RAMWEAVE_PYTHON:-"$here/../workbench/.venv/bin/python"}
+if [ ! -x "$python" ]; then
+    python=python3
+fi
+case "${1:-help}" in
+    park|park-db|restore|release) exec "$python" -B "$here/parcel.py" "$@" ;;
+    tour) shift; exec "$python" -B "$here/mesh_tour.py" "$@" ;;
+    preflight) shift; exec "$python" -B "$here/private_transport.py" "$@" ;;
+    offer|invite|inspect|withdraw|stop) exec "$python" -B "$here/owner.py" "$@" ;;
+    discover) shift; exec "$python" -B "$here/joined_loan.py" "$@" ;;
+    ask|demo|compare-cache)
+        if [ ! -f "$here/application.py" ]; then
+            echo "This model experiment is available in the source checkout." >&2
+            exit 2
+        fi
+        case "$1" in
+            ask) module=application ;;
+            demo) module=demo ;;
+            compare-cache) module=compare_cache ;;
+        esac
+        shift
+        exec "$python" -B "$here/$module.py" "$@" ;;
+    help|-h|--help) ;;
+    *) echo "Unknown command: $1" >&2; exit 2 ;;
+esac
+cat <<'HELP'
+ram tour                  Try a real handoff on one Mac, including a contributor leaving
+ram park FILE             Keep a file temporarily in invited peers' RAM and save a pickup ticket
+ram park-db DATABASE      Park a consistent snapshot of an open SQLite database
+ram restore TICKET        Recover the file to a new output path
+ram release TICKET        Ask every holder to wipe its reserved memory
+ram preflight             Check this Mac's own Tailscale state and IPv4 binding
+ram offer                 Start a bounded lender in this terminal
+ram invite                Issue a private invitation from the owner's account
+ram discover              Show capacity available to the supplied invitations
+ram inspect               Inspect the owner's offer, leases, mappings and resident bytes
+ram withdraw              Revoke all grants and clear this owner's stored ciphertext
+ram stop                  Revoke grants and close the foreground lender
+Use ram COMMAND --help for arguments.
+HELP
+if [ -f "$here/application.py" ]; then
+    echo 'Source checkout also includes ask, demo and compare-cache for the optional local model.'
+fi

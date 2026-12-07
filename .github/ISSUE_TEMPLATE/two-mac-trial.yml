@@ -1,0 +1,33 @@
+name: Two-Mac trial
+description: Share a measured trial across two or more physical Macs.
+title: "[Trial] "
+body:
+  - type: markdown
+    attributes:
+      value: Use disposable data with consenting participants. Share only anonymous summaries. Keep invitations, tickets, keys, IP addresses, hostnames, hashes of private files and other identifying data private.
+  - type: input
+    id: environment
+    attributes:
+      label: Kit version and Macs
+      description: Give the release tag, physical device count, macOS and Python versions. Use anonymous device names.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup and workload
+      description: Give the type of network, sender and contributor roles, offer limits, file size and copy count.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Observed outcome
+      description: Record park and restore times, whether the digests matched, and what release reported. For a failure, give the step and short error code.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Comparison with your usual method
+      description: What would you normally use for this job? Share its measured time if available, and say what made either option useful.

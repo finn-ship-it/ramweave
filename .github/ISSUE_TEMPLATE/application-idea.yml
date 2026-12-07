@@ -1,0 +1,18 @@
+name: Application or improvement
+description: Suggest an application handoff or an improvement to the kit.
+title: "[Idea] "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What would you like to do?
+      description: Describe the application, the people using it, and what it does today.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What would make the change worth using?
+      description: Describe a concrete success measure or a comparison we could run. Distinguish what you observed from what you expect.
+    validations:
+      required: true

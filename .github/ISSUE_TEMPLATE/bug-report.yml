@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a failure from the Mac kit, source checkout or documentation.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use generated data. Keep invitations, tickets, keys, private network details, identifying file paths and personal files out of the report.
+  - type: input
+    id: environment
+    attributes:
+      label: Kit version and environment
+      description: Include the release tag or source commit, macOS and Python versions, and whether you used loopback or Tailscale.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps with a disposable file
+      description: Which menu choices or commands led to the problem?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result
+      description: Give the exact short error code if you saw one.
+    validations:
+      required: true

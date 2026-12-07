@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.work/
+.ramweave/
+.mesh-tour-*/
+.mesh-kit-*
+/dist/
+*.zip
+*.invite
+*.ticket
+*.json
+*.pem
+*.key
+*.sqlite
+*.sqlite-*
