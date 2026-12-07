@@ -1,0 +1,33 @@
+name: Journal entry or website correction
+description: Propose a field note, correct a figure or improve the public pages.
+title: "[Editorial] "
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What would you like to contribute?
+      options:
+        - A new journal entry
+        - A correction to an existing page
+        - A website improvement
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Public page or section
+      description: Give the page link or name. For a new entry, include the date of the observation.
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Proposed wording or change
+      description: For a correction, quote the original phrase. For a trial, describe the question, setup and outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and optional credit
+      description: Link a public source or describe how to repeat the observation. Add a byline if wanted. Keep private credentials, network details and identifying files out of the report.

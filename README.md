@@ -4,7 +4,7 @@ RamWeave lets people lend a bounded amount of RAM on their Mac to someone they t
 
 The longer-term aim is to make computing more accessible to people who cannot afford another machine. This first release handles temporary file storage. A Mac still needs enough local RAM and compute to run its own applications.
 
-**[Download the Mac kit](https://github.com/finn-ship-it/ramweave/releases/latest/download/RamWeave-Mesh.zip)** · [Get involved](CONTRIBUTING.md) · [Release notes](https://github.com/finn-ship-it/ramweave/releases)
+**[Download the Mac kit](https://github.com/finn-ship-it/ramweave/releases/latest/download/RamWeave-Mesh.zip)** · [Get involved](CONTRIBUTING.md) · [Write for the project journal](websites/README.md) · [Release notes](https://github.com/finn-ship-it/ramweave/releases)
 
 ## Try a handoff on one Mac
 

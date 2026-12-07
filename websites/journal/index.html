@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5ef">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="The public project journal for Oar and RamWeave. Follow tests of private, offline tools and memory shared by people who choose to lend it.">
+  <link rel="canonical" href="https://oar.fish/">
+  <link rel="icon" href="/story/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/story/journal.css">
+  <script src="/story/community-count.js" type="module"></script>
+  <title>Oar · Project journal</title>
+</head>
+<body>
+<a href="#journal" class="skip">Skip to the journal</a>
+<header class="mast shell">
+  <a href="/" class="word" aria-label="Oar journal home">Oar<span>.</span></a>
+  <nav aria-label="Main">
+    <a href="#field-notes">Field notes</a>
+    <a href="/ask">Prompt pilot</a>
+    <a href="https://ramweave.com/">RamWeave</a>
+  </nav>
+</header>
+<main id="journal" class="shell">
+  <section class="cover" aria-labelledby="cover-title">
+    <div>
+      <p class="eyebrow">The Oar project journal</p>
+      <h1 id="cover-title">Who gets<br>to <em>ask?</em></h1>
+      <p class="lede">A useful answer shouldn’t depend on owning a powerful computer or having a steady internet connection. What could someone do on the device they already have, with a little help from people willing to share?</p>
+      <a class="cover-link" href="#field-notes">Read the field notes</a>
+    </div>
+    <img class="cover-photo" src="/story/story-desk.webp" srcset="/story/story-desk-small.webp 480w, /story/story-desk.webp 960w" sizes="(max-width: 45rem) 92vw, 50vw" width="960" height="640" alt="A red thread crosses a pencilled question mark in a notebook beside an open laptop.">
+  </section>
+  <section class="purpose">
+    <h2>One question,<br> two <em>projects.</em></h2>
+    <div>
+      <p>Oar gives people private tools for the device in their hands, from an offline pocket guide to an optional small AI model. The hosted prompt pilot opens in Kosovo and Sierra Leone.</p>
+      <p>RamWeave explores what someone else can lend. Its free Mac kit lets trusted people offer RAM for an encrypted file handoff. Reaching communities with limited access to AI is the ambition. The first tests look at what actually works.</p>
+      <div class="links"><a href="/ask">Open the Oar prompt pilot</a><a href="https://ramweave.com/#join-mesh">Try RamWeave</a></div>
+    </div>
+  </section>
+  <section id="field-notes" aria-labelledby="notes-title">
+    <div class="section-heading"><h2 id="notes-title">Field <em>notes.</em></h2></div>
+    <article class="entry" id="mesh-handoff">
+      <p class="entry-meta"><time datetime="2026-12-07">7 December 2026</time><span>Private mesh</span></p>
+      <div><h3>A file bigger than either offer.</h3>
+        <p>On one physical Mac, two lender processes offered 1 MiB each. Together they held a 1,500,017-byte file. The recipient recovered an exact copy.</p>
+        <p>In a separate test the sender left a SQLite snapshot with two lenders, then quit. One lender stopped. The recipient recovered both committed revisions from the survivor and added a third. The next test is to repeat the handoff between separate Macs on a private network.</p>
+        <a href="https://github.com/finn-ship-it/ramweave">Explore the mesh source and tests</a>
+      </div>
+    </article>
+    <article class="entry">
+      <p class="entry-meta"><time datetime="2026-12-07">7 December 2026</time><span>Offline Oar</span></p>
+      <div><h3>A follow-up with the connection off.</h3>
+        <p>An Oar tab on the test Mac opened a verified NHS England report for April 2025. Asked how many Type 1 A&amp;E visits it recorded, Oar returned 1,354,959. Asked what percentage of those visits lasted over four hours, it returned 40.2%.</p>
+        <p>Oar answered from the figures in the file. The tab made zero network requests during import and questioning. It also rejected a copy with an altered row count.</p>
+        <a href="/ask#report-tools">Try the example in the prompt pilot</a>
+      </div>
+    </article>
+    <article class="entry">
+      <p class="entry-meta"><time datetime="2026-11-27">27 November 2026</time><span>Public report pilot</span></p>
+      <div><h3>Two reports finished after the sender left.</h3>
+        <p>On one Mac, a submitter scheduled two NHS England reports and exited. The first worker was stopped during a job. Its replacement finished both reports, and all 36 national counts matched the published figures. A fresh client retrieved the results after the coordinator restarted.</p>
+        <a href="https://ramweave.com/#jobs">Run a public report</a>
+      </div>
+    </article>
+  </section>
+  <section class="outlook" aria-labelledby="outlook-title">
+    <div><p class="eyebrow">Hypothetical capacity</p><h2 id="outlook-title">If 3,000 people <em>joined.</em></h2></div>
+    <div>
+      <p>Suppose one in four is available at the time of a job, each offers 128 MiB, and 80% of those are reachable. That leaves 600 reachable contributors, or 75 GiB of raw capacity. Keeping two copies of every file gives at most 37.5 GiB before overhead.</p>
+      <p>Those figures assume the private circles can reach one another and have agreed to share. Ordinary apps still see the RAM installed on their own computer. This model describes what the file-handoff software could use.</p>
+      <p>The community kit is free. One proposed way to fund it is paid support for private teams. That business has yet to be tested.</p>
+    </div>
+  </section>
+  <section class="participate" aria-labelledby="participate-title">
+    <div>
+      <h2 id="participate-title">Lend a <em>hand.</em></h2>
+      <p>Have two Macs on a private network? A test report describing the file, the limits and what happened would help establish where this works.</p>
+      <div class="links"><a href="https://ramweave.com/#join-mesh">Join a private mesh</a><a href="https://github.com/finn-ship-it/ramweave/issues">Contribute on GitHub</a></div>
+    </div>
+    <aside class="community" aria-label="Measured GitHub community">
+      <dl class="community-metrics">
+        <div><dt>GitHub code contributors</dt><dd data-community-count>Unavailable</dd><dd class="checked" data-contributors-as-of></dd></div>
+        <div><dt>Public volunteer pledges</dt><dd data-public-pledges>Unavailable</dd><dd class="checked" data-pledges-as-of></dd></div>
+      </dl>
+      <p>GitHub counts code contributors from repository commits. A thumbs-up on the volunteer issue says you would lend spare RAM. Private mesh membership stays private.</p>
+      <a href="https://github.com/finn-ship-it/ramweave/issues/1">I’d lend spare RAM</a>
+    </aside>
+  </section>
+</main>
+<footer class="shell">
+  <span>Oar by <a href="https://ramweave.com/">RamWeave</a></span>
+  <a href="https://github.com/finn-ship-it/ramweave">Project source</a>
+</footer>
+</body>
+</html>

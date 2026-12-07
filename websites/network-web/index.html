@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182127">
+  <meta name="description" content="Share spare RAM with people you trust. Try an encrypted file handoff on a Mac, join a private mesh, or contribute to the open-source project.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+  <link rel="canonical" href="https://ramweave.com/">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/network.js" type="module"></script>
+  <script src="/community-count.js" type="module"></script>
+  <title>RamWeave · Share spare memory</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="/" aria-label="RamWeave home"><img src="/brand.webp" class="wordmark" alt="RamWeave" width="440" height="74"></a>
+  <nav aria-label="Main">
+    <a href="#join-mesh">Join the mesh</a>
+    <a href="#contribute">Report pilot</a>
+    <a href="https://oar.fish/story">Oar journal</a>
+    <a href="https://github.com/finn-ship-it/ramweave">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="front" aria-labelledby="network-title">
+    <div class="front-grid">
+      <div class="front-copy">
+        <p class="kicker">Open-source memory sharing</p>
+        <h1 id="network-title">What could you do with someone’s spare RAM?</h1>
+        <p class="front-lede">With RamWeave, people you trust can lend memory to hold an encrypted file. Once the transfer finishes, you can close your Mac. Someone with the pickup ticket can restore the file while the lenders are available.</p>
+        <div class="front-actions">
+          <a class="front-primary" href="/downloads/RamWeave-Mesh.zip" download>Download the Mac kit</a>
+          <a class="front-link" href="https://github.com/finn-ship-it/ramweave">View the source</a>
+        </div>
+        <p class="front-footnote">Free · macOS · Python 3.9 or later · <a href="https://github.com/finn-ship-it/ramweave/releases/latest/download/RamWeave-Mesh.zip">GitHub download mirror</a></p>
+      </div>
+      <figure class="bench" aria-labelledby="bench-title">
+        <figcaption>
+          <span class="bench-date">Measured on one Mac · 7 December 2026</span>
+          <strong id="bench-title">Two offers held one file.</strong>
+        </figcaption>
+        <dl class="bench-results">
+          <div><dt>Each RAM offer</dt><dd>1 MiB</dd><dd class="bar bar-single" aria-hidden="true"></dd></div>
+          <div><dt>Both offers together</dt><dd>2 MiB</dd><dd class="bar bar-pair" aria-hidden="true"></dd></div>
+          <div><dt>File recovered</dt><dd>1,500,017 bytes</dd><dd class="bar bar-file" aria-hidden="true"></dd></div>
+        </dl>
+        <p>Two lender processes held a file too large for either offer alone. The recovered file matched the original byte for byte.</p>
+        <a href="https://oar.fish/story#mesh-handoff">Read the test notes</a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="join" id="join-mesh" aria-labelledby="join-title">
+    <div class="join-heading">
+      <h2 id="join-title">Join a private mesh.</h2>
+      <p>You can try the whole handoff on one Mac before inviting anyone. For separate Macs you’ll need an existing private Tailscale network.</p>
+    </div>
+    <ol class="join-steps">
+      <li><h3>Try the kit</h3><p>Unzip the download, open <strong>Open RamWeave.command</strong> and choose the one-Mac handoff (option 1). The tour parks a sample database, stops one lender and restores the file.</p></li>
+      <li><h3>Offer memory</h3><p>Choose <strong>Contribute RAM</strong> in the launcher, set a RAM limit and give the sender your invitation privately. Keep your Mac awake while lending.</p></li>
+      <li><h3>Hand over a file</h3><p>The sender adds the invitation and parks a file or a SQLite snapshot. Give the pickup ticket privately to the recipient. Keep the original until they confirm recovery.</p></li>
+    </ol>
+    <a class="subtle" href="https://github.com/finn-ship-it/ramweave#readme">Read the setup guide on GitHub</a>
+  </section>
+
+  <section class="project" id="why" aria-labelledby="oar-pilot">
+    <div class="project-inner">
+      <div class="project-story">
+        <p class="overline">The idea behind RamWeave</p>
+        <h2 id="oar-pilot">Make useful computing reach further.</h2>
+        <p>RamWeave started with a question about access. Could willing contributors help someone whose device or connection limits the work they can do? Oar explores the other side of that question with private tools that run on the device someone already has.</p>
+        <a class="subtle" href="https://oar.fish/story">Read the Oar project journal</a>
+      </div>
+      <div class="community" aria-labelledby="community-title">
+        <h3 id="community-title">Build with us</h3>
+        <div class="count-line"><span data-community-count>Unavailable</span><span>GitHub code contributors</span></div>
+        <p class="checked" data-contributors-as-of></p>
+        <div class="count-line"><span data-public-pledges>Unavailable</span><span>Public volunteer pledges</span></div>
+        <p class="checked" data-pledges-as-of></p>
+        <p>GitHub counts code contributors from repository commits. A thumbs-up on the volunteer issue says you would lend spare RAM. Private meshes keep their membership private.</p>
+        <p><a class="subtle" href="https://github.com/finn-ship-it/ramweave/issues/1">I’d lend spare RAM</a> · <a class="subtle" href="https://github.com/finn-ship-it/ramweave/issues">Report a test</a></p>
+      </div>
+    </div>
+  </section>
+<section class="hero" id="contribute" aria-labelledby="offer-heading"><div class="intro"><p class="overline">Public report pilot</p><h2 id="offer-heading">Lend time for an NHS report.</h2><p class="lede">This separate pilot lets anyone volunteer a Mac or Linux computer to total published A&amp;E figures.</p><p>Set a memory allowance and an end time, then run the Python worker. You can change the limits or withdraw. It only receives fixed, public reporting data.</p><p><a class="subtle" href="#jobs">Schedule a report or find a receipt</a></p><a class="subtle" href="/downloads/ramweave-worker.py" download>Read the Python worker</a></div>
+<div class="panel" id="offer-panel"><h2>Your contribution</h2><p class="explain">Use a Mac or Linux computer with Python 3.9 or later. You can enrol here and transfer the worker file to that computer.</p>
+<form id="offer-form"><fieldset><legend>Maximum RAM for the job</legend><div class="choices" id="ram-choices">
+<label><input type="radio" name="ram" value="32" checked><span>32 MiB</span></label>
+<label><input type="radio" name="ram" value="64"><span>64 MiB</span></label>
+<label><input type="radio" name="ram" value="128"><span>128 MiB</span></label></div><small id="ram-hint">Job admission starts at 32 MiB. Python also needs memory to stay open.</small></fieldset>
+<label for="minutes">Offer window</label><select id="minutes"><option value="5">5 minutes</option><option selected value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option></select>
+<label class="check"><input id="consent" type="checkbox" required><span>I agree to run the public totals job within these limits. My computer will only work while I run the worker.</span></label>
+<button class="primary" id="enrol" type="submit">Enrol this offer</button></form>
+<div id="offer-state" hidden><h3 id="offer-title">Your offer</h3><p id="offer-summary"></p><div id="connect"><ol><li>Save the <a href="/downloads/ramweave-worker.py" download>Python worker</a> and <button class="inline" id="pair">pairing file</button> in the same folder.</li><li>Open a terminal in that folder and run the command below. Keep it open while lending time.</li></ol><code class="command">python3 ramweave-worker.py work --offer ramweave-offer.json</code><p class="fine">This browser keeps your offer controls. Keep the pairing file private. Ctrl+C stops the local worker. Withdraw below to end the offer on the network.</p></div><div class="actions"><button type="button" id="edit" class="secondary">Change limits</button><button type="button" id="withdraw" class="textbtn">Withdraw offer</button><button type="button" id="refresh-offer" class="textbtn">Refresh</button></div></div>
+<p class="status" id="offer-msg" role="status"></p></div></section>
+<section class="jobs" id="jobs"><div><p class="overline">Run a scheduled job</p><h2>Monthly A&amp;E totals</h2><p>Reconcile published NHS England returns on a volunteer computer. Set the first run and the interval between reporting months. An awake worker and the coordinator must be available to finish.</p><p><a class="subtle" id="oar-reader" href="https://oar.fish/ask#report-tools">Try a completed report in Oar</a> · Kosovo and Sierra Leone pilot</p><a class="subtle" href="https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/">About the source data</a><p class="fine attribution">Contains public sector information from NHS England licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p></div>
+<div class="panel"><div class="tabs"><button type="button" id="new-tab" aria-pressed="true">Schedule a job</button><button type="button" id="receipt-tab" aria-pressed="false">Find a receipt</button></div>
+<form id="job-form"><fieldset><legend>Monthly returns</legend><div id="periods">Loading public reports…</div></fieldset><label for="start-mode">First run (your local time)</label><select id="start-mode"><option value="auto">When a worker is available</option><option value="scheduled">Choose a time</option></select><input id="start" aria-label="Scheduled start time" type="datetime-local" step="1" hidden><label for="interval">Time between runs</label><select id="interval"><option value="10">10 seconds</option><option value="60">1 minute</option><option value="3600">1 hour</option><option value="86400" selected>1 day</option><option value="604800">1 week</option></select><label class="check"><input type="checkbox" required id="job-consent"><span>I agree to share these public report choices with the network and its volunteer worker.</span></label><button class="primary" id="submit-job">Schedule selected returns</button></form>
+<div id="receipts" hidden><label for="receipt-file">Open a saved receipt key</label><input type="file" id="receipt-file" accept="application/json,.json"><div id="receipt-current" hidden><h3>Your schedule</h3><div id="results"></div><div class="actions"><button class="secondary" id="save-receipt">Save receipt key</button><button class="textbtn" id="check-result">Refresh results</button></div></div><p class="fine">The private key retrieves the result for eight days after the final scheduled run. This browser remembers the latest key. Save it before clearing browser data or switching devices.</p></div><p class="status" id="job-msg" role="status"></p></div></section>
+<section id="developers" class="builders" aria-labelledby="dev-title">
+  <div class="builders-inner">
+    <div><p class="overline">Developers</p><h2 id="dev-title">Code, models and public data.</h2></div>
+    <div class="dev-list">
+      <article><h3>RamWeave Mesh</h3><p>Inspect the Mac kit, its tests and the code that encrypts, lends and restores file pieces.</p><a class="dev-link" href="https://github.com/finn-ship-it/ramweave">Open the mesh repository</a></article>
+      <article><h3>Oar models</h3><p>Oar packages Hugging Face models for local use. Its small browser model is optional.</p><a class="dev-link" href="https://github.com/finn-ship-it/oar-model">Get the Oar models</a></article>
+      <article><h3>Public report coordinator</h3><p>Its read-only catalogue lists the months available to the volunteer worker.</p><code class="sample-code">curl https://ramweave.com/api/v1/catalog</code><a class="dev-link" href="/api/v1/catalog">Open the live catalogue</a></article>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <img src="/brand.webp" class="wordmark" alt="RamWeave" width="440" height="74">
+  <a href="https://oar.fish/story">Oar journal</a>
+  <a href="https://github.com/finn-ship-it/ramweave">GitHub</a>
+</footer>
+</body>
+</html>

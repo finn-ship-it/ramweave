@@ -2,6 +2,10 @@
 
 You can help by running a handoff on two Macs, explaining where you got stuck, or contributing a change. Successful and failed trials are equally welcome. [Open an issue](https://github.com/finn-ship-it/ramweave/issues/new/choose)
 
+## Write a field note or correct a page
+
+Tell us what you tried, what happened and how someone else could check it. You can propose wording through the journal issue form or edit the page directly in a pull request. Both sites have a local preview. [Website sources and editorial guide](websites/README.md) · [Journal entry or correction form](https://github.com/finn-ship-it/ramweave/issues/new?template=journal-or-correction.yml)
+
 ## Run a useful two-Mac trial
 
 1. Use two physical Macs whose owners have agreed to the test and which can already reach each other through Tailscale. Start with disposable data and keep the original. Record the kit version, macOS and Python versions on each machine. Use anonymous names such as Mac A and Mac B.
