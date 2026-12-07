@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f5ef">
+  <meta name="theme-color" content="#121514">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="The public project journal for Oar and RamWeave. Follow tests of private, offline tools and memory shared by people who choose to lend it.">
   <link rel="canonical" href="https://oar.fish/">
@@ -14,6 +14,7 @@
 </head>
 <body>
 <a href="#journal" class="skip">Skip to the journal</a>
+<div class="mast-band">
 <header class="mast shell">
   <a href="/" class="word" aria-label="Oar journal home">Oar<span>.</span></a>
   <nav aria-label="Main">
@@ -22,20 +23,22 @@
     <a href="https://ramweave.com/">RamWeave</a>
   </nav>
 </header>
-<main id="journal" class="shell">
+</div>
+<main id="journal">
   <section class="cover" aria-labelledby="cover-title">
-    <div>
-      <p class="eyebrow">The Oar project journal</p>
-      <h1 id="cover-title">Who gets<br>to <em>ask?</em></h1>
-      <p class="lede">A useful answer shouldn’t depend on owning a powerful computer or having a steady internet connection. What could someone do on the device they already have, with a little help from people willing to share?</p>
-      <a class="cover-link" href="#field-notes">Read the field notes</a>
+    <img class="cover-photo" src="/story/story-desk.webp" srcset="/story/story-desk-small.webp 480w, /story/story-desk.webp 960w" sizes="(max-width: 45rem) 100vw, 70vw" width="960" height="640" fetchpriority="high" alt="A red thread runs across a notebook beside a laptop.">
+    <div class="cover-inner shell">
+      <div class="edition"><span>The project journal</span><time datetime="2026-12-07">7 December 2026</time></div>
+      <h1 id="cover-title">Memory, <br><em>on loan.</em></h1>
+      <p class="lede">Two offers of spare RAM held a file too large for either one. On a single Mac, we watched the recipient get every byte back.</p>
+      <a class="cover-link" href="#mesh-handoff">Read the field note <span aria-hidden="true">↓</span></a>
     </div>
-    <img class="cover-photo" src="/story/story-desk.webp" srcset="/story/story-desk-small.webp 480w, /story/story-desk.webp 960w" sizes="(max-width: 45rem) 92vw, 50vw" width="960" height="640" alt="A red thread crosses a pencilled question mark in a notebook beside an open laptop.">
   </section>
+  <div class="shell journal-body">
   <section class="purpose">
-    <h2>One question,<br> two <em>projects.</em></h2>
+    <h2>Why we’re <em>here.</em></h2>
     <div>
-      <p>Oar gives people private tools for the device in their hands, from an offline pocket guide to an optional small AI model. The hosted prompt pilot opens in Kosovo and Sierra Leone.</p>
+      <p>What can someone finish on the computer they already own? Oar starts with tools that work on the device in your hands, including an offline pocket guide and a small AI model. The hosted prompt pilot opens in Kosovo and Sierra Leone.</p>
       <p>RamWeave explores what someone else can lend. Its free Mac kit lets trusted people offer RAM for an encrypted file handoff. Reaching communities with limited access to AI is the ambition. The first tests look at what actually works.</p>
       <div class="links"><a href="/ask">Open the Oar prompt pilot</a><a href="https://ramweave.com/#join-mesh">Try RamWeave</a></div>
     </div>
@@ -89,6 +92,7 @@
       <a href="https://github.com/finn-ship-it/ramweave/issues/1">I’d lend spare RAM</a>
     </aside>
   </section>
+  </div>
 </main>
 <footer class="shell">
   <span>Oar by <a href="https://ramweave.com/">RamWeave</a></span>
