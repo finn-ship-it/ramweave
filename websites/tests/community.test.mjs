@@ -94,3 +94,120 @@ test('unknown participation never replaces a verified author count or reads anot
   assert.equal(data.volunteer_pledges,null);
   assert.equal(data.observations.volunteer_pledges.refresh_status,'invalid_response');
 });
+
+const snapshotURL = 'https://raw.githubusercontent.com/finn-ship-it/ramweave/community-activity/snapshot.json';
+const localSeed = {
+  github_contributors:{count:1, as_of:'2026-12-07T11:00:00Z'},
+  volunteer_pledges:{count:0, as_of:'2026-12-07T11:00:00Z'}
+};
+
+test('one fixed CDN request supplies both failed fields and stays cached across visits', async () => {
+  const cache = fakeCache();
+  const requests = [];
+  const published = {
+    github_contributors:{count:2,as_of:'2026-12-08T10:30:00+00:00'},
+    volunteer_pledges:{count:0,as_of:'2026-12-08T10:00:00.123456Z'}
+  };
+  const fetcher = async (url, options) => {
+    requests.push(url);
+    if (url !== snapshotURL) return new Response(null,{status:503});
+    assert.equal(options.redirect,'manual');
+    assert.equal(new Headers(options.headers).has('Cookie'),false);
+    return Response.json(published);
+  };
+  const first = await call(fetcher,cache,localSeed);
+  for (const name of Object.keys(published)) {
+    assert.equal(first[name],published[name].count);
+    assert.equal(first.observations[name].as_of,published[name].as_of);
+    assert.equal(first.observations[name].source,'github_snapshot');
+    assert.equal(first.observations[name].refresh_status,'http_503');
+  }
+  assert.equal(first.as_of,published.volunteer_pledges.as_of);
+  assert.equal(requests.filter(url => url === snapshotURL).length,1);
+  const second = await call(fetcher,cache,localSeed,clock + 40_000);
+  assert.deepEqual(second,first);
+  assert.equal(requests.length,3);
+});
+
+test('a successful REST check skips the snapshot; a partial failure uses only the valid newer row', async () => {
+  let cdn = 0;
+  const healthy = async url => {
+    if (url === snapshotURL) cdn++;
+    return url.includes('/issues/') ? issue(5) : Response.json([{login:'real'}]);
+  };
+  const live = await call(healthy,fakeCache(),localSeed);
+  assert.equal(cdn,0);
+  assert.equal(live.volunteer_pledges,5);
+  const mixed = async url => {
+    if (url.includes('/issues/')) return issue(0);
+    if (url === snapshotURL) return Response.json({
+      github_contributors:{count:4,as_of:'2026-12-08T11:00:00Z'},
+      volunteer_pledges:{count:99,as_of:'2026-12-08T11:30:00Z'}
+    });
+    return new Response(null,{status:429});
+  };
+  const result = await call(mixed,fakeCache(),localSeed);
+  assert.equal(result.github_contributors,4);
+  assert.equal(result.observations.github_contributors.source,'github_snapshot');
+  assert.equal(result.volunteer_pledges,0);
+  assert.equal(result.observations.volunteer_pledges.source,'github');
+});
+
+test('malformed, older, equal-date conflicting and future snapshot rows cannot displace verified data', async () => {
+  for (const invalid of [
+    {count:12,as_of:'2026-12-08T12:00:01Z'}, {count:1,as_of:'2026-02-30T01:00:00Z'},
+    {count:-1,as_of:'2026-12-08T11:00:00Z'}, {count:'3',as_of:'2026-12-08T11:00:00Z'},
+    {count:3,as_of:'not a timestamp'}, {count:7,as_of:'2026-12-07T10:00:00Z'},
+    {count:6,as_of:localSeed.github_contributors.as_of}
+  ]) {
+    const result = await call(async url => url === snapshotURL ? Response.json({
+      github_contributors:invalid, volunteer_pledges:{count:8,as_of:'2026-12-08T10:00:00Z'}
+    }) : new Response(null,{status:503}),fakeCache(),localSeed);
+    assert.equal(result.github_contributors,1);
+    assert.equal(result.observations.github_contributors.source,'last_verified');
+    assert.equal(result.volunteer_pledges,8);
+    assert.equal(result.observations.volunteer_pledges.source,'github_snapshot');
+  }
+});
+
+test('a later broken snapshot keeps the cached verified rows and their original dates', async () => {
+  const cache = fakeCache();
+  let cdn = 0;
+  const fetcher = async url => {
+    if (url !== snapshotURL) return new Response(null,{status:503});
+    cdn++;
+    return cdn === 1 ? Response.json({
+      github_contributors:{count:9,as_of:'2026-12-08T09:30:00Z'}
+    }) : new Response('invalid JSON');
+  };
+  const first = await call(fetcher,cache,localSeed);
+  const second = await call(fetcher,cache,localSeed,clock + 301_000);
+  assert.equal(cdn,2);
+  assert.equal(first.github_contributors,9);
+  assert.equal(second.github_contributors,9);
+  assert.equal(second.observations.github_contributors.as_of,first.observations.github_contributors.as_of);
+  assert.equal(second.observations.github_contributors.source,'github_snapshot');
+  assert.equal(second.volunteer_pledges,0);
+  assert.equal(second.observations.volunteer_pledges.source,'last_verified');
+});
+
+test('overlapping cold requests share the snapshot retry without passing I/O across requests', async () => {
+  const cache = fakeCache();
+  let release, started, reads = 0;
+  const waiting = new Promise(resolve => { started = resolve; });
+  const fetcher = async url => {
+    if (url !== snapshotURL) return new Response(null,{status:503});
+    reads++;
+    started();
+    await new Promise(resolve => { release = resolve; });
+    return Response.json({github_contributors:{count:8,as_of:'2026-12-08T11:00:00Z'}});
+  };
+  const first = call(fetcher,cache,localSeed);
+  await waiting;
+  const second = await call(fetcher,cache,localSeed);
+  assert.equal(second.github_contributors,1);
+  release();
+  assert.equal((await first).github_contributors,8);
+  assert.equal((await call(fetcher,cache,localSeed)).github_contributors,8);
+  assert.equal(reads,1);
+});

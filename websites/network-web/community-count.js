@@ -16,10 +16,10 @@ async function showCommunityCounts() {
     const date = observation?.as_of || data.as_of;
     if (typeof date !== 'string' || !Number.isFinite(Date.parse(date))) continue;
     const checked = dateFormat.format(new Date(date)) + ' UTC';
-    const lastVerified = observation?.source === 'last_verified';
-    document.querySelector(dateElement).textContent = lastVerified
-      ? 'Last verified ' + checked + ' · refresh unavailable'
-      : 'GitHub checked ' + checked;
+    let label = 'GitHub checked ' + checked;
+    if (observation?.source === 'github_snapshot') label = 'GitHub snapshot from ' + checked;
+    if (observation?.source === 'last_verified') label = 'Last verified ' + checked + ' · refresh unavailable';
+    document.querySelector(dateElement).textContent = label;
   }
 }
 

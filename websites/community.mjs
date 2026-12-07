@@ -4,10 +4,12 @@ import releaseReadings from './community-readings.mjs';
 const repo = 'https://api.github.com/repos/finn-ship-it/ramweave';
 const contributors = repo + '/contributors';
 const publicIssueId = 6854982707;
+const snapshotURL = 'https://raw.githubusercontent.com/finn-ship-it/ramweave/community-activity/snapshot.json';
 const cacheRoot = 'https://ramweave.com/api/community/observations-v3/';
 const hour = 3600;
 const fiveMinutes = 300;
 const retained = 30 * 24 * hour;
+const pendingSnapshotReads = new WeakSet();
 
 function githubGet(fetcher, url) {
   return fetcher(url, {
@@ -83,17 +85,59 @@ async function storeCache(cache, key, value, seconds) {
   } catch { /* A missing edge cache cannot invalidate a verified reading. */ }
 }
 
-function newestReading(...values) {
-  return values.filter(value => value && Number.isSafeInteger(value.count) && value.count >= 0 &&
-    typeof value.as_of === 'string' && Number.isFinite(Date.parse(value.as_of)))
+function validReading(value, now) {
+  if (!value || !Number.isSafeInteger(value.count) || value.count < 0 || typeof value.as_of !== 'string') return false;
+  const iso = /^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,9})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.exec(value.as_of);
+  if (!iso) return false;
+  const day = Date.parse(iso[1] + 'T00:00:00Z');
+  return Number.isFinite(day) && new Date(day).toISOString().slice(0,10) === iso[1] &&
+    Date.parse(value.as_of) <= now;
+}
+
+function newestReading(now, ...values) {
+  return values.filter(value => validReading(value, now))
     .sort((a,b) => Date.parse(b.as_of) - Date.parse(a.as_of))[0];
+}
+
+async function publishedReadings(fetcher, cache, now) {
+  const key = cacheRoot + 'published-snapshot';
+  const previous = await readCache(cache, key);
+  if (previous?.after > now) return previous.readings;
+  const edge = cache || fetcher;
+  // Concurrent reads may immediately use the previous data without sharing request-bound I/O.
+  if (pendingSnapshotReads.has(edge)) return previous?.readings || {};
+  pendingSnapshotReads.add(edge);
+  try {
+    const after = now + fiveMinutes * 1000;
+    await storeCache(cache, key, {readings:previous?.readings || {}, after}, retained);
+    let published;
+    try {
+      const response = await fetcher(snapshotURL, {
+        headers:{Accept:'application/json', 'User-Agent':'RamWeave-public-journal'},
+        redirect:'manual', signal:AbortSignal.timeout(4000)
+      });
+      if (response.status === 200 && Number(response.headers.get('Content-Length')) <= 8192) {
+        const text = await response.text();
+        if (text.length <= 8192) published = JSON.parse(text);
+      }
+    } catch { /* A temporary publication failure can leave a valid older snapshot. */ }
+    const readings = {};
+    for (const name of Object.keys(metrics)) {
+      const reading = newestReading(now, previous?.readings?.[name], published?.[name]);
+      if (reading) readings[name] = {count:reading.count, as_of:reading.as_of};
+    }
+    await storeCache(cache, key, {readings, after}, retained);
+    return readings;
+  } finally {
+    pendingSnapshotReads.delete(edge);
+  }
 }
 
 async function observe(name, fetcher, cache, seed, now) {
   const readingKey = cacheRoot + name + '/last-verified';
   const retryKey = cacheRoot + name + '/refresh';
   const [stored, priorCheck] = await Promise.all([readCache(cache, readingKey), readCache(cache, retryKey)]);
-  let reading = newestReading(stored, seed);
+  let reading = newestReading(now, stored, seed);
   let check = priorCheck;
   if (!(check?.after > now) || (check.status === 'ok' && reading?.as_of !== check.verifiedAt)) {
     try {
@@ -102,7 +146,7 @@ async function observe(name, fetcher, cache, seed, now) {
       check = {status:'ok', verifiedAt:reading.as_of, after:now + hour * 1000};
     } catch (error) {
       // Failure may update the retry window, never the last good reading.
-      reading = newestReading(reading, await readCache(cache, readingKey));
+      reading = newestReading(now, reading, await readCache(cache, readingKey));
       const timeout = ['TimeoutError','AbortError'].includes(error?.name);
       const reason = error?.reason || (timeout ? 'timeout' : 'upstream_error');
       check = {status:reason, after:Math.max(now + fiveMinutes * 1000, (error?.retryAt || 0) + 1000)};
@@ -120,10 +164,20 @@ async function observe(name, fetcher, cache, seed, now) {
 
 export async function communityResponse(request, env, fetcher = fetch, cache = globalThis.caches?.default,
   seed = releaseReadings, now = Date.now()) {
-  const [authors, volunteers] = await Promise.all(
-    Object.keys(metrics).map(name => observe(name, fetcher, cache, seed[name], now))
-  );
-  const dates = [authors.as_of, volunteers.as_of].filter(Boolean).sort();
+  const names = Object.keys(metrics);
+  const results = await Promise.all(names.map(name => observe(name, fetcher, cache, seed[name], now)));
+  if (results.some(result => result.refresh_status !== 'ok')) {
+    const snapshot = await publishedReadings(fetcher, cache, now);
+    for (const [index,name] of names.entries()) {
+      const observed = results[index];
+      const published = snapshot?.[name];
+      if (observed.refresh_status === 'ok' || !validReading(published, now)) continue;
+      if (observed.as_of && Date.parse(observed.as_of) >= Date.parse(published.as_of)) continue;
+      results[index] = {...observed, count:published.count, as_of:published.as_of, source:'github_snapshot'};
+    }
+  }
+  const [authors, volunteers] = results;
+  const dates = results.map(result => result.as_of).filter(Boolean).sort((a,b) => Date.parse(a) - Date.parse(b));
   const payload = {
     github_contributors:authors.count, volunteer_pledges:volunteers.count, as_of:dates[0] ?? null,
     observations:{github_contributors:authors, volunteer_pledges:volunteers}

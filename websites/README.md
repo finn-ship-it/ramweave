@@ -35,4 +35,6 @@ The counter tests use local fixtures. With Node.js 22 or later, run `node --test
 
 The community activity workflow reads GitHub’s contributor count and the thumbs-up count on volunteer issue #1 using the repository’s automatic token. It publishes only a count and UTC measurement time for each metric in `snapshot.json` on the `community-activity` branch. Both reads must succeed before it updates the branch. Runs are scheduled for 00:17, 06:17, 12:17 and 18:17 UTC. GitHub may delay a scheduled run. Maintainers can also run it manually. [Public readings](https://raw.githubusercontent.com/finn-ship-it/ramweave/community-activity/snapshot.json) · [Workflow and run history](https://github.com/finn-ship-it/ramweave/actions/workflows/community-activity.yml)
 
+When a live GitHub check fails, the website can use a newer reading for that metric from the public snapshot. It shows the source and original measurement time. A failed refresh preserves the most recent verified value, including a verified count of zero.
+
 This assumes the repository remains public and uses GitHub’s standard `ubuntu-latest` runner, which GitHub provides free for public repositories. [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
