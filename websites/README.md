@@ -29,4 +29,10 @@ The preview runs offline and serves a Mac ZIP built from your checkout. It uses 
 | [network-web/community-count.js](network-web/community-count.js) and [community.mjs](community.mjs) | Shared display and read-only GitHub counts for both sites. Public pledges count thumbs-up reactions on the volunteer issue. |
 | [community-readings.mjs](community-readings.mjs) and [refresh-community.mjs](refresh-community.mjs) | Dated fallback readings and the optional maintainer command that checks GitHub and updates them. |
 
-The counter tests use local fixtures. With Node.js 22 or later, run `node --test websites/tests/community.test.mjs` from the repository root. The live prompt app, model, back-end coordinator and production artwork are served separately. The report pages credit NHS England for their figures. [Attribution and runtime notices](../THIRD-PARTY-NOTICES.md)
+The counter tests use local fixtures. With Node.js 22 or later, run `node --test websites/tests/*.test.mjs` from the repository root. The live prompt app, model, back-end coordinator and production artwork are served separately. The report pages credit NHS England for their figures. [Attribution and runtime notices](../THIRD-PARTY-NOTICES.md)
+
+## Public community readings
+
+The community activity workflow reads GitHub’s contributor count and the thumbs-up count on volunteer issue #1 using the repository’s automatic token. It publishes only a count and UTC measurement time for each metric in `snapshot.json` on the `community-activity` branch. Both reads must succeed before it updates the branch. Runs are scheduled for 00:17, 06:17, 12:17 and 18:17 UTC. GitHub may delay a scheduled run. Maintainers can also run it manually. [Public readings](https://raw.githubusercontent.com/finn-ship-it/ramweave/community-activity/snapshot.json) · [Workflow and run history](https://github.com/finn-ship-it/ramweave/actions/workflows/community-activity.yml)
+
+This assumes the repository remains public and uses GitHub’s standard `ubuntu-latest` runner, which GitHub provides free for public repositories. [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)

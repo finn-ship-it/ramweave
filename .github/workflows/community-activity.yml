@@ -1,0 +1,37 @@
+name: Publish community activity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/community-activity.yml
+      - websites/publish-activity.mjs
+      - websites/community.mjs
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ramweave-community-activity
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    if: github.repository == 'finn-ship-it/ramweave' && github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: read
+    steps:
+      - name: Read the public source at the triggering commit
+        run: |
+          git init --quiet
+          git fetch --quiet --no-tags --depth=1 https://github.com/finn-ship-it/ramweave.git "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+      - name: Measure and publish the two counts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node websites/publish-activity.mjs
