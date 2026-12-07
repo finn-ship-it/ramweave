@@ -1,0 +1,34 @@
+{
+  "physical_macs": 1,
+  "bind": "loopback",
+  "contributor_processes": 2,
+  "copies": 2,
+  "initial_file_bytes": 12288,
+  "ciphertext_bytes_at_each_owner": [
+    12356,
+    12356
+  ],
+  "sender_exited_before_restore": true,
+  "removed_example_original": true,
+  "owners_stopped_before_restore": 1,
+  "sha256_match": true,
+  "sha256": "be61cb819dcf28b5be6dd8709f358e004add2d5a3402098f8ce72c5ce17bdbb0",
+  "committed_revisions_in_main_before_park": 1,
+  "committed_revisions_recovered": 2,
+  "uncommitted_draft_excluded": true,
+  "sqlite_integrity": "ok",
+  "revisions_after_edit": 3,
+  "survivor_reserved_bytes_after_release": 0,
+  "release": "release_unconfirmed",
+  "measured_at": "2026-12-07T20:25:41.872669+00:00",
+  "recovered_rows": [
+    [
+      "A",
+      "Initial drawing"
+    ],
+    [
+      "B",
+      "Revised mounting position"
+    ]
+  ]
+}

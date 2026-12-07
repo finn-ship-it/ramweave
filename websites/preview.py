@@ -14,16 +14,19 @@ from urllib.parse import urlsplit, urlunsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-TEXT = {
+FILES = {
     "/": ("network-web/index.html", "text/html"),
     "/site.css": ("network-web/site.css", "text/css"),
     "/network.js": ("network-web/network.js", "text/javascript"),
+    "/handoff-demo.js": ("network-web/handoff-demo.js", "text/javascript"),
     "/community-count.js": ("network-web/community-count.js", "text/javascript"),
     "/story": ("journal/index.html", "text/html"),
     "/story/": ("journal/index.html", "text/html"),
     "/story/journal.css": ("journal/journal.css", "text/css"),
     "/story/community-count.js": ("network-web/community-count.js", "text/javascript"),
     "/downloads/ramweave-worker.py": ("network/ramweave-worker.py", "text/plain"),
+    "/downloads/studio.sqlite": ("network-web/example/studio.sqlite", "application/vnd.sqlite3"),
+    "/downloads/mac-handoff.json": ("network-web/example/mac-handoff.json", "application/json"),
 }
 ART = {
     "/brand.webp": ("RamWeave", 440, 74, 46),
@@ -42,8 +45,10 @@ def local_links(page, journal):
         url = urlsplit(href)
         if url.netloc == "oar.fish" and url.path.rstrip("/") in ("", "/story"):
             href = "/story/"
-        elif url.netloc == "ramweave.com" and url.path == "/":
-            href = "/"
+        elif url.netloc == "ramweave.com" and url.path in (
+            "/", "/downloads/studio.sqlite", "/downloads/mac-handoff.json"
+        ):
+            href = url.path
         elif journal and href == "/":
             return prefix + '/story/"'
         elif journal and url.path == "/ask" and not url.netloc:
@@ -76,25 +81,31 @@ class Preview(BaseHTTPRequestHandler):
         self.kit = kit
         super().__init__(*args, **kwargs)
 
-    def reply(self, status, content_type, data):
+    def reply(self, status, content_type, data, filename=None):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Content-Security-Policy", "default-src 'self'; object-src 'none'; base-uri 'none'")
+        self.send_header("Content-Security-Policy",
+                         "default-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'")
+        if filename:
+            self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(data)
 
     def do_GET(self):
         path = urlsplit(self.path).path
-        if path in TEXT:
-            name, media_type = TEXT[path]
+        if path in FILES:
+            name, media_type = FILES[path]
             data = (HERE / name).read_bytes()
             if media_type == "text/html":
                 data = local_links(data.decode(), name.startswith("journal/")).encode()
-            self.reply(200, media_type + "; charset=utf-8", data)
+            if media_type.startswith("text/"):
+                media_type += "; charset=utf-8"
+            filename = "studio.sqlite" if path == "/downloads/studio.sqlite" else None
+            self.reply(200, media_type, data, filename)
         elif path in ART:
             self.reply(200, "image/svg+xml", placeholder(*ART[path]))
         elif path == "/downloads/RamWeave-Mesh.zip":

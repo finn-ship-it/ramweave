@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#121514">
+  <meta name="theme-color" content="#f8f6ee">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="The public project journal for Oar and RamWeave. Follow tests of private, offline tools and memory shared by people who choose to lend it.">
+  <meta name="description" content="Oar’s project journal. Follow a SQLite handoff row by row, inspect the evidence and explore what people can do with the computing capacity they already have.">
   <link rel="canonical" href="https://oar.fish/">
   <link rel="icon" href="/story/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/story/journal.css">
@@ -13,89 +13,147 @@
   <title>Oar · Project journal</title>
 </head>
 <body>
-<a href="#journal" class="skip">Skip to the journal</a>
-<div class="mast-band">
+<a class="skip" href="#journal">Skip to the journal</a>
 <header class="mast shell">
-  <a href="/" class="word" aria-label="Oar journal home">Oar<span>.</span></a>
+  <div class="identity">
+    <a class="word" href="/" aria-label="Oar journal home">Oar<span>.</span></a>
+    <p class="mast-name">The project journal<br><span>Computing &amp; access</span></p>
+  </div>
   <nav aria-label="Main">
     <a href="#field-notes">Field notes</a>
+    <a href="#questions">Open questions</a>
     <a href="/ask">Prompt pilot</a>
-    <a href="https://ramweave.com/">RamWeave</a>
   </nav>
 </header>
-</div>
-<main id="journal">
-  <section class="cover" aria-labelledby="cover-title">
-    <img class="cover-photo" src="/story/story-desk.webp" srcset="/story/story-desk-small.webp 480w, /story/story-desk.webp 960w" sizes="(max-width: 45rem) 100vw, 70vw" width="960" height="640" fetchpriority="high" alt="A red thread runs across a notebook beside a laptop.">
-    <div class="cover-inner shell">
-      <div class="edition"><span>The project journal</span><time datetime="2026-12-07">7 December 2026</time></div>
-      <h1 id="cover-title">Memory, <br><em>on loan.</em></h1>
-      <p class="lede">Two offers of spare RAM held a file too large for either one. On a single Mac, we watched the recipient get every byte back.</p>
-      <a class="cover-link" href="#mesh-handoff">Read the field note <span aria-hidden="true">↓</span></a>
+<main id="journal" class="shell">
+  <article id="mesh-handoff" class="lead" aria-labelledby="cover-title">
+    <div class="lead-copy">
+      <p class="dateline"><span>Research note</span><time datetime="2026-12-07">7 December 2026</time></p>
+      <h1 id="cover-title">A database <em>outlives</em> its sender.</h1>
+      <p class="standfirst">The sender quit and one RAM lender stopped. A fresh process recovered two committed SQLite revisions from the other lender, then saved a third.</p>
+      <a class="lead-link" href="#experiment">Read the experiment <span aria-hidden="true">↓</span></a>
     </div>
-  </section>
-  <div class="shell journal-body">
-  <section class="purpose">
-    <h2>Why we’re <em>here.</em></h2>
-    <div>
-      <p>What can someone finish on the computer they already own? Oar starts with tools that work on the device in your hands, including an offline pocket guide and a small AI model. The hosted prompt pilot opens in Kosovo and Sierra Leone.</p>
-      <p>RamWeave explores what someone else can lend. Its free Mac kit lets trusted people offer RAM for an encrypted file handoff. Reaching communities with limited access to AI is the ambition. The first tests look at what actually works.</p>
-      <div class="links"><a href="/ask">Open the Oar prompt pilot</a><a href="https://ramweave.com/#join-mesh">Try RamWeave</a></div>
-    </div>
-  </section>
-  <section id="field-notes" aria-labelledby="notes-title">
-    <div class="section-heading"><h2 id="notes-title">Field <em>notes.</em></h2></div>
-    <article class="entry" id="mesh-handoff">
-      <p class="entry-meta"><time datetime="2026-12-07">7 December 2026</time><span>Private mesh</span></p>
-      <div><h3>A file bigger than either offer.</h3>
-        <p>On one physical Mac, two lender processes offered 1 MiB each. Together they held a 1,500,017-byte file. The recipient recovered an exact copy.</p>
-        <p>In a separate test the sender left a SQLite snapshot with two lenders, then quit. One lender stopped. The recipient recovered both committed revisions from the survivor and added a third. The next test is to repeat the handoff between separate Macs on a private network.</p>
-        <a href="https://github.com/finn-ship-it/ramweave">Explore the mesh source and tests</a>
+    <figure class="plate" aria-labelledby="plate-title">
+      <div class="plate-print">
+        <div class="plate-heading"><h2 id="plate-title">The revision record</h2><span>studio.sqlite</span></div>
+        <table class="revision-table">
+          <caption class="sr-only">Presence of each project revision on the sender, immediately after recovery, and after the recipient saved a new edit and reopened the file.</caption>
+          <colgroup><col class="row-label"><col><col><col></colgroup>
+          <thead><tr><th scope="col">Revision</th><th scope="col">Sender</th><th scope="col">Restored</th><th scope="col">Reopened</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="row-code">A</span><span>Initial drawing</span></th>
+              <td class="track start"><i aria-hidden="true"></i><span class="sr-only">Committed</span></td>
+              <td class="track across"><i aria-hidden="true"></i><span class="sr-only">Recovered</span></td>
+              <td class="track end"><i aria-hidden="true"></i><span class="sr-only">Present</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="row-code">B</span><span>Revised mounting position</span></th>
+              <td class="track start"><i aria-hidden="true"></i><span class="sr-only">Committed in the write-ahead log</span></td>
+              <td class="track across"><i aria-hidden="true"></i><span class="sr-only">Recovered</span></td>
+              <td class="track end"><i aria-hidden="true"></i><span class="sr-only">Present</span></td>
+            </tr>
+            <tr class="draft-row">
+              <th scope="row"><span class="row-code" aria-hidden="true">–</span><span>Unfinished edit</span></th>
+              <td class="track open"><i aria-hidden="true"></i><span class="sr-only">Uncommitted</span></td>
+              <td class="absent"><span aria-hidden="true">–</span><span class="sr-only">Excluded</span></td>
+              <td class="absent"><span aria-hidden="true">–</span><span class="sr-only">Absent</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="row-code">C</span><span>Continued after handoff</span></th>
+              <td class="absent"><span aria-hidden="true">–</span><span class="sr-only">Absent</span></td>
+              <td class="absent"><span aria-hidden="true">–</span><span class="sr-only">Absent</span></td>
+              <td class="track added"><i aria-hidden="true"></i><span class="sr-only">Added by the recipient and saved</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <ul class="legend" aria-label="Figure symbols">
+          <li><i class="saved" aria-hidden="true"></i>Saved revision</li>
+          <li><i class="open-key" aria-hidden="true"></i>Uncommitted</li>
+          <li><i class="added-key" aria-hidden="true"></i>New after pickup</li>
+        </ul>
       </div>
-    </article>
-    <article class="entry">
-      <p class="entry-meta"><time datetime="2026-12-07">7 December 2026</time><span>Offline Oar</span></p>
-      <div><h3>A follow-up with the connection off.</h3>
-        <p>An Oar tab on the test Mac opened a verified NHS England report for April 2025. Asked how many Type 1 A&amp;E visits it recorded, Oar returned 1,354,959. Asked what percentage of those visits lasted over four hours, it returned 40.2%.</p>
-        <p>Oar answered from the figures in the file. The tab made zero network requests during import and questioning. It also rejected a copy with an altered row count.</p>
-        <a href="/ask#report-tools">Try the example in the prompt pilot</a>
+      <figcaption><strong>Fig. 1</strong><span>Measured on one physical Mac over loopback. The <a href="https://ramweave.com/downloads/studio.sqlite">12,288-byte database</a> contains the recovered A and B rows, before the recipient added C.</span></figcaption>
+    </figure>
+  </article>
+
+  <section id="experiment" class="method spread" aria-labelledby="method-title">
+    <div class="section-head">
+      <p class="section-kind">Method</p>
+      <h2 id="method-title">Inside the handoff</h2>
+      <a class="text-link" href="https://github.com/finn-ship-it/ramweave/blob/v0.1.0/mesh_tour.py">Inspect the test code</a>
+    </div>
+    <div class="prose">
+      <p>The sender had saved revision A to its main database file. Revision B was committed in SQLite’s write-ahead log. A third, unfinished edit was still open. A consistent snapshot captured A and B.</p>
+      <p>Two lender processes each held an encrypted copy. After the sender exited, its test file was removed and one lender stopped. Using the pickup ticket, the recipient restored all 12,288 bytes from the other lender. The SHA-256 digest matched and SQLite’s integrity check passed.</p>
+      <p>The recipient saved revision C and reopened the file. The surviving lender then released its reservation. The stopped lender could no longer acknowledge release.</p>
+      <div class="evidence-links">
+        <a href="https://ramweave.com/downloads/mac-handoff.json">Read the test receipt</a>
+        <a href="https://ramweave.com/#handoff">Try the browser handoff</a>
       </div>
-    </article>
-    <article class="entry">
-      <p class="entry-meta"><time datetime="2026-11-27">27 November 2026</time><span>Public report pilot</span></p>
-      <div><h3>Two reports finished after the sender left.</h3>
-        <p>On one Mac, a submitter scheduled two NHS England reports and exited. The first worker was stopped during a job. Its replacement finished both reports, and all 36 national counts matched the published figures. A fresh client retrieved the results after the coordinator restarted.</p>
-        <a href="https://ramweave.com/#jobs">Run a public report</a>
-      </div>
-    </article>
-  </section>
-  <section class="outlook" aria-labelledby="outlook-title">
-    <div><p class="eyebrow">Hypothetical capacity</p><h2 id="outlook-title">If 3,000 people <em>joined.</em></h2></div>
-    <div>
-      <p>Suppose one in four is available at the time of a job, each offers 128 MiB, and 80% of those are reachable. That leaves 600 reachable contributors, or 75 GiB of raw capacity. Keeping two copies of every file gives at most 37.5 GiB before overhead.</p>
-      <p>Those figures assume the private circles can reach one another and have agreed to share. Ordinary apps still see the RAM installed on their own computer. This model describes what the file-handoff software could use.</p>
-      <p>The community kit is free. One proposed way to fund it is paid support for private teams. That business has yet to be tested.</p>
     </div>
   </section>
-  <section class="participate" aria-labelledby="participate-title">
-    <div>
-      <h2 id="participate-title">Lend a <em>hand.</em></h2>
-      <p>Have two Macs on a private network? A test report describing the file, the limits and what happened would help establish where this works.</p>
-      <div class="links"><a href="https://ramweave.com/#join-mesh">Join a private mesh</a><a href="https://github.com/finn-ship-it/ramweave/issues">Contribute on GitHub</a></div>
+
+  <section id="field-notes" class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">Field notes</h2>
+    <div class="notes-grid">
+      <article class="entry" id="pooled-file">
+        <p class="entry-meta"><time datetime="2026-12-07">7 Dec 2026</time><span>RAM pooling</span></p>
+        <h3>A file too large for either lender</h3>
+        <p>Two processes on one Mac each offered 1 MiB. Neither could hold the 1,500,017-byte file alone. Together they held the file and a fresh recipient recovered every byte.</p>
+        <a href="https://github.com/finn-ship-it/ramweave/blob/v0.1.0/test_parcel_lifecycle.py">Read the pooling test</a>
+      </article>
+      <article class="entry" id="offline-follow-up">
+        <p class="entry-meta"><time datetime="2026-12-07">7 Dec 2026</time><span>Offline Oar</span></p>
+        <h3>A second question with the network off</h3>
+        <p>Oar read an NHS England report for April 2025. It found 1,354,959 Type 1 A&amp;E visits. Asked what proportion lasted over four hours, it returned 40.2%. The tab made zero network requests during import and questioning.</p>
+        <a href="/ask#report-tools">Open the report reader</a>
+      </article>
+      <article class="entry" id="report-pilot">
+        <p class="entry-meta"><time datetime="2026-11-27">27 Nov 2026</time><span>Public report pilot</span></p>
+        <h3>A replacement worker finished both reports</h3>
+        <p>On one Mac, a submitter scheduled two NHS England reports and exited. The first worker stopped mid-job. Its replacement finished both reports, and all 36 national totals matched the source.</p>
+        <a href="https://ramweave.com/#jobs">Explore the report pilot</a>
+      </article>
     </div>
-    <aside class="community" aria-label="Measured GitHub community">
+  </section>
+
+  <section id="questions" class="questions spread" aria-labelledby="questions-title">
+    <div class="section-head">
+      <h2 id="questions-title">Open questions</h2>
+    </div>
+    <div class="question-list">
+      <h3>What happens on separate Macs?</h3>
+      <p>The published handoff used loopback. For the next trial, two consenting participants can compare the kit with their usual transfer method on the same private connection. Record the file size, time, successful pickups and any unconfirmed release.</p>
+      <a class="text-link" href="https://github.com/finn-ship-it/ramweave/issues/new?template=two-mac-trial.yml">Report a two-Mac trial</a>
+      <h3 id="outlook-title">What if 3,000 people joined?</h3>
+      <p>This is a capacity model. With one in four available and 80% of those reachable, 600 people each lending 128 MiB would offer 75 GiB raw. Two copies leave at most 37.5 GiB before overhead. It assumes the participants agree to connect. Ordinary applications still use their host’s installed RAM.</p>
+      <h3>Would a team pay for support?</h3>
+      <p>The community kit is free. Paid support for private teams is a proposal. A recurring job, a cost the team can actually avoid, and willingness to pay still need evidence.</p>
+    </div>
+  </section>
+
+  <section class="correspondence spread" aria-labelledby="contribute-title">
+    <div class="section-head">
+      <h2 id="contribute-title">Send a field note</h2>
+      <p>Oar studies what people can finish with the devices and connections they already have. RamWeave tests what people can lend across a private network. Reports of failures are welcome.</p>
+      <div class="evidence-links"><a href="https://github.com/finn-ship-it/ramweave/issues/new?template=journal-or-correction.yml">Submit a note or correction</a><a href="/ask">Oar prompt pilot</a></div>
+      <p class="scope-note">This journal is public worldwide. The hosted prompt pilot opens in Kosovo and Sierra Leone.</p>
+    </div>
+    <aside class="community" aria-labelledby="community-title">
+      <h3 id="community-title">Public participation</h3>
       <dl class="community-metrics">
         <div><dt>GitHub code contributors</dt><dd data-community-count>Unavailable</dd><dd class="checked" data-contributors-as-of></dd></div>
         <div><dt>Public volunteer pledges</dt><dd data-public-pledges>Unavailable</dd><dd class="checked" data-pledges-as-of></dd></div>
       </dl>
-      <p>GitHub counts code contributors from repository commits. A thumbs-up on the volunteer issue says you would lend spare RAM. Private mesh membership stays private.</p>
-      <a href="https://github.com/finn-ship-it/ramweave/issues/1">I’d lend spare RAM</a>
+      <p>GitHub credits contributors from commits. A thumbs-up on the volunteer issue records a pledge. Private meshes keep their own membership.</p>
+      <a class="text-link" href="https://github.com/finn-ship-it/ramweave/issues/1">I’d lend spare RAM</a>
     </aside>
   </section>
-  </div>
 </main>
 <footer class="shell">
   <span>Oar by <a href="https://ramweave.com/">RamWeave</a></span>
+  <span class="attribution"><a href="https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/11/April-2025-CSV-revised.csv">NHS England data</a> under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a></span>
   <a href="https://github.com/finn-ship-it/ramweave">Project source</a>
 </footer>
 </body>
